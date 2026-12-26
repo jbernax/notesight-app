@@ -62,9 +62,11 @@ def personal_terms() -> dict[str, bytes]:
         "your git e-mail": email,
         "your git e-mail name": email.split("@")[0].split("+")[-1],
     }
-    # Third-party code can contain a user name as an ordinary word, but never this path
-    terms["your home folder"] = str(Path.home())
     generic = {"root", "user", "runner", "localhost", "fedora", "ubuntu", "admin"}
+    # Third-party code can contain a user name as an ordinary word, but not this path. Except on GitHub's
+    # computers: some of that code was built there too.
+    if getpass.getuser().lower() not in generic:
+        terms["your home folder"] = str(Path.home())
     return {label: term.encode() for label, term in terms.items() if len(term) >= 5 and term.lower() not in generic}
 
 
