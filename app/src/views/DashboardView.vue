@@ -259,7 +259,8 @@ const handleJobFailed = async (_jobId: string, message: string) => {
 }
 
 const startUpload = async () => {
-  if (!selectedFile.value || isSubmittingUpload.value) return
+  const file = selectedFile.value
+  if (!file || isSubmittingUpload.value) return
   isSubmittingUpload.value = true
   isUploading.value = true
   isUploadCardMinimized.value = false
@@ -270,7 +271,7 @@ const startUpload = async () => {
   mobileWorkspaceTab.value = 'library'
 
   const formData = new FormData()
-  formData.append('file', selectedFile.value)
+  formData.append('file', file)
 
   try {
     const response = await apiFetch('/api/upload', {
@@ -285,7 +286,7 @@ const startUpload = async () => {
 
     const jobData: JobResponse = await response.json()
     activeTranscriptionJob.value = jobData
-    selectedFile.value = null
+    if (selectedFile.value === file) selectedFile.value = null
     startPolling(jobData.id)
     startBackgroundJobsPolling()
     await fetchUserJobs()
@@ -297,6 +298,8 @@ const startUpload = async () => {
   } finally {
     isSubmittingUpload.value = false
   }
+  // Another one was added while this one was being saved
+  if (selectedFile.value && selectedFile.value !== file) await startUpload()
 }
 
 const handleSubmitScannedPages = async () => {

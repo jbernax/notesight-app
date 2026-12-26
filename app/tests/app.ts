@@ -159,8 +159,17 @@ try {
     await page.locator('.mobile-create-card input[type=file]').setInputFiles(file)
     await page.locator('.device-progress').waitFor()
   }
+  // Saving takes a while on some phones, and the second one is chosen meanwhile
+  await page.route('**/native/read', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await route.continue()
+  })
   await choose({ name: 'broken.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a PDF') })
   await choose(sample)
+  for (let i = 0; (await scores()).length < 3; i++) {
+    assert.ok(i < 100, 'both scores must be kept')
+    await page.waitForTimeout(100)
+  }
   await page.locator('.status-card', { hasText: 'Queued' }).waitFor()
   await picture('queue')
   await read()
