@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stops personal information from getting into a commit. Turn it on once: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+case "$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)" in
+  *@users.noreply.github.com\>*@users.noreply.github.com\>*) ;;
+  *)
+    echo "Commits show your e-mail address to everybody. GitHub has one for you that hides it:"
+    echo "github.com/settings/emails. Then: git config user.email <that address>"
+    echo "If yours may be public, use git commit --no-verify."
+    exit 1 ;;
+esac
+exec python3 scripts/check_private.py .

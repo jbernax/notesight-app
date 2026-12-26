@@ -1,0 +1,25 @@
+// Everything that doesn't need Android, so that it can also run and be tested on a computer
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    // The app brings its own builds of these two
+    compileOnly "com.microsoft.onnxruntime:onnxruntime:$onnxruntime"
+    compileOnly 'org.json:json:20250517'
+    testImplementation "com.microsoft.onnxruntime:onnxruntime:$onnxruntime"
+    testImplementation 'org.json:json:20250517'
+}
+
+// The app's pages in a browser on this computer, for `npm test` in app/
+tasks.register('devServer', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.notesight.reader.core.DevServer'
+    args rootDir.toPath().resolve('../browser/dist-app').toString(), rootDir.toPath().resolve('../app/dist').toString()
+    jvmArgs '--enable-native-access=ALL-UNNAMED', '-Dsun.net.httpserver.maxReqHeaderSize=4194304'
+}

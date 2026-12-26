@@ -1,0 +1,12 @@
+# To run the reader and its tests on a computer, outside the browser
+-e ./engine
+defusedxml>=0.7.1
+numpy>=1.26.0
+onnxruntime>=1.20
+opencv-python-headless>=4.10.0
+pillow>=10.0.0
+pymupdf>=1.24
+pypdfium2>=4.30.0
+pytest>=8
+rapidocr==3.9.2
+verovio>=4

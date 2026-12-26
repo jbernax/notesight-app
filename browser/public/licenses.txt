@@ -1,0 +1,29 @@
+NoteSight is free software under the GNU Affero General Public License,
+version 3 or later (https://www.gnu.org/licenses/agpl-3.0.html).
+
+It includes the following open source software. Its Python code comes as readable source,
+inside engine/python.*.zip.
+
+homr                     AGPL-3.0        https://github.com/liebharc/homr
+notesight-omr-engine     AGPL-3.0        source included in engine/python.*.zip
+RapidOCR and PP-OCR      Apache-2.0      https://github.com/RapidAI/RapidOCR
+ONNX Runtime             MIT             https://github.com/microsoft/onnxruntime
+Pyodide                  MPL-2.0         https://github.com/pyodide/pyodide
+Python                   PSF-2.0         https://www.python.org
+PDFium                   Apache-2.0, BSD https://pdfium.googlesource.com/pdfium/
+EmbedPDF (PDFium build)  MIT             https://github.com/embedpdf/embed-pdf-viewer
+OpenSheetMusicDisplay    BSD-3-Clause    https://github.com/opensheetmusicdisplay/opensheetmusicdisplay
+OpenCV                   Apache-2.0      https://github.com/opencv/opencv
+NumPy                    BSD-3-Clause    https://github.com/numpy/numpy
+Pillow                   MIT-CMU         https://github.com/python-pillow/Pillow
+Shapely                  BSD-3-Clause    https://github.com/shapely/shapely
+GEOS                     LGPL-2.1        https://libgeos.org
+pyclipper                MIT             https://github.com/fonttools/pyclipper
+PyYAML                   MIT             https://github.com/yaml/pyyaml
+musicxml                 MIT             https://github.com/alexgorji/musicxml
+OmegaConf                BSD-3-Clause    https://github.com/omry/omegaconf
+ANTLR runtime            BSD-3-Clause    https://github.com/antlr/antlr4
+defusedxml               PSF-2.0         https://github.com/tiran/defusedxml
+colorlog                 MIT             https://github.com/borntyping/python-colorlog
+tqdm                     MPL-2.0, MIT    https://github.com/tqdm/tqdm
+six                      MIT             https://github.com/benjaminp/six

@@ -1,0 +1,29 @@
+{
+  "name": "notesight-browser",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "description": "Sheet music to MusicXML, entirely in the visitor's browser.",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "engine": "python3 scripts/build_engine.py",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && python3 ../scripts/check_private.py dist",
+    "build:app": "tsc --noEmit && vite build --mode app && python3 ../scripts/check_private.py dist-app",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "@embedpdf/pdfium": "2.15.1",
+    "onnxruntime-web": "1.31.1",
+    "opensheetmusicdisplay": "2.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "playwright": "^1.64.0",
+    "pyodide": "314.0.8",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.4"
+  }
+}

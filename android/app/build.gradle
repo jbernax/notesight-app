@@ -1,0 +1,88 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The reader and its models: `npm run build:app` in browser/
+def reader = file('../../browser/dist-app')
+// The pages people see: `npm run build` in app/
+def pages = file('../../app/dist')
+
+android {
+    namespace = 'com.notesight.reader'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId 'com.notesight.reader'
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName '0.2'
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    // Your own key, to publish the app: see README.md. It stays outside this folder.
+    if (project.hasProperty('releaseKeystore')) {
+        signingConfigs {
+            release {
+                storeFile = file(releaseKeystore)
+                storePassword = releasePassword
+                keyAlias = 'notesight'
+                keyPassword = releasePassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName('release')
+            // Would add the state of this repository to the app
+            vcsInfo.include = false
+        }
+        debug {
+            applicationIdSuffix '.test'
+        }
+        // To try on a phone: as a release, but signed with this computer's test key
+        trial {
+            initWith release
+            vcsInfo.include = false
+            matchingFallbacks = ['release']
+            applicationIdSuffix '.test'
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs = [reader, pages]
+        }
+    }
+
+    androidResources {
+        // Already compressed. The models have to be uncompressed to be read without a copy in memory.
+        noCompress += ['onnx', 'whl', 'zip', 'png']
+    }
+}
+
+// The emulator on a computer needs another build of the model runtime: ./gradlew -Pemulator
+if (project.hasProperty('emulator')) {
+    android.defaultConfig.ndk.abiFilters 'x86_64'
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.microsoft.onnxruntime:onnxruntime-android:$onnxruntime"
+}
+
+tasks.named('preBuild') {
+    doFirst {
+        if (!new File(reader, 'reader.html').exists()) throw new GradleException('Run `npm run build:app` in browser/ first')
+        if (!new File(pages, 'app.html').exists()) throw new GradleException('Run `npm run build` in app/ first')
+    }
+}

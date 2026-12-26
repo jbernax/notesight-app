@@ -1,0 +1,14 @@
+#!/bin/sh
+# Checks the e-mail addresses and messages of all commits that are about to be published.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+zero=0000000000000000000000000000000000000000
+while read -r _ new _ old; do
+  [ "$new" = "$zero" ] && continue
+  if [ "$old" = "$zero" ]; then range="$new --not --remotes"; else range="$old..$new"; fi
+  # GitHub's own address is on merges made on its website
+  if git log --format='%ae%n%ce' $range | sort -u | grep -vE '@users\.noreply\.github\.com$|^noreply@github\.com$'; then
+    echo "These e-mail addresses would become public. See CONTRIBUTING.md."
+    exit 1
+  fi
+done
+exec python3 scripts/check_private.py .

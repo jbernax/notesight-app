@@ -1,0 +1,14 @@
+# Never publish keys or settings of this computer
+*.jks
+*.keystore
+*.p12
+*.pem
+.env*
+.idea/
+.vscode/
+.DS_Store
+node_modules
+.cache/
+dist/
+__pycache__/
+.pytest_cache/

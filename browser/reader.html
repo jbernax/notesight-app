@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Only in the Android app: the page its service keeps open, out of sight, while it reads a score -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>NoteSight reader</title>
+    <script type="module" src="/src/app/reader.ts"></script>
+  </head>
+</html>

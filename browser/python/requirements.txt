@@ -1,0 +1,10 @@
+# Pure-Python packages shipped to the browser. numpy, OpenCV, Pillow, Shapely, pyclipper,
+# PyYAML, tqdm and six come from Pyodide; onnxruntime, pypdfium2 and requests are replaced
+# by the stand-ins in this folder.
+antlr4-python3-runtime==4.9.3
+colorlog==6.12.0
+defusedxml==0.7.1
+homr==0.7.0
+musicxml==1.4
+omegaconf==2.3.1
+rapidocr==3.9.2

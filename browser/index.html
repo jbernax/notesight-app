@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Repeated by the service worker as headers, which also cover the background workers -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>NoteSight: sheet music to editable score</title>
+    <meta name="description" content="Turn a picture or PDF of sheet music into an editable score, on your own device." />
+    <link rel="icon" href="./favicon.svg" />
+  </head>
+  <body>
+    <header>
+      <img src="./favicon.svg" alt="" width="36" height="36" />
+      <span class="name">NoteSight</span>
+      <span class="tag">Test version</span>
+    </header>
+
+    <main>
+      <p id="problem" role="alert" hidden></p>
+      <p id="checking">Checking this browser…</p>
+
+      <section id="choose" hidden>
+        <h1>Turn sheet music into a score you can edit</h1>
+        <label id="drop" for="file">
+          <strong>Choose a picture or PDF</strong>
+          <span>or drop it here</span>
+          <input id="file" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,image/tiff,image/bmp,.pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp" />
+        </label>
+        <p>Your score never leaves this device. It is read here, in your browser, and this page is blocked from sending anything to any server.</p>
+        <p id="size" hidden></p>
+        <button id="sample" class="quiet" type="button">Try it with Ode to Joy</button>
+      </section>
+
+      <section id="working" hidden>
+        <h1>Reading your score</h1>
+        <p id="stage" role="status"></p>
+        <progress id="bar" max="1" aria-labelledby="stage"></progress>
+        <div class="row">
+          <span id="elapsed" class="number"></span>
+          <button id="cancel" class="quiet" type="button">Cancel</button>
+        </div>
+        <p>A page usually takes between 15 seconds and 2 minutes. Keep this page open.</p>
+      </section>
+
+      <section id="result" hidden>
+        <div class="row">
+          <h1>Your score</h1>
+          <div class="buttons">
+            <button id="save" type="button">Download MusicXML</button>
+            <button id="again" class="quiet" type="button">Read another score</button>
+          </div>
+        </div>
+        <p id="skipped" hidden></p>
+        <div class="compare">
+          <figure>
+            <figcaption>What was read</figcaption>
+            <div id="score" class="paper"></div>
+          </figure>
+          <figure>
+            <figcaption>Original</figcaption>
+            <div id="original" class="paper"></div>
+          </figure>
+        </div>
+        <details>
+          <summary>Test details</summary>
+          <dl id="details"></dl>
+          <button id="copy" class="quiet" type="button">Copy details</button>
+        </details>
+      </section>
+    </main>
+
+    <footer><!-- source --><a href="./licenses.txt">Open source licences</a></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

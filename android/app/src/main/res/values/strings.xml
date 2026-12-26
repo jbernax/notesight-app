@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The other texts come from the page, in the language chosen there (app/src/i18n) -->
+<resources>
+    <string name="app_name">NoteSight</string>
+</resources>
