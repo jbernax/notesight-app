@@ -84,6 +84,21 @@ try {
     await page.locator('.mobile-dropdown-item', { hasText: item }).click()
   }
 
+  // What version 0.2 left behind goes away when the app opens
+  const kept = () => page.evaluate(async () => (await indexedDB.databases()).map((database) => database.name))
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const old = indexedDB.open('notesight_offline_db')
+    old.onupgradeneeded = () => old.result.createObjectStore('scores').put('<score-partwise/>', 'deleted score')
+    old.onsuccess = () => (old.result.close(), resolve())
+    old.onerror = () => reject(old.error)
+  }))
+  assert.deepEqual(await kept(), ['notesight_offline_db'])
+  await page.reload()
+  for (let i = 0; (await kept()).length > 0; i++) {
+    assert.ok(i < 50, 'the old copies must be deleted')
+    await page.waitForTimeout(100)
+  }
+
   // Read a picture
   await page.locator('nav button').nth(1).click()
   await picture('new-score')
